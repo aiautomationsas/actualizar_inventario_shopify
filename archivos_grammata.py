@@ -54,8 +54,7 @@ df['INVENTARIO'] = df[['FIRME', 'CONSIGNACION']].max(axis=1)
 df = clean_and_convert_to_int(df, 'INVENTARIO')
 
 # Filter
-df = df[(df['PRECIO'] > 5000) & (df['INVENTARIO'] > 1) & (df['FI_CODIGO'].between(9780000000000, 9789999999999))]
-
+df = df[(df['PRECIO'] > 5000) & (df['INVENTARIO'] > 1) & (df['FI_CODIGO'].between(97800000000, 9789999999999))]
 # Divide the 'PRECIO' column by 100
 # This will truncate the decimal part after division
 df['PRECIO'] = (df['PRECIO'] / 100).astype(int)
