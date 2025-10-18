@@ -230,16 +230,28 @@ df_libros_nuevos_sin_columnas.to_csv('df_libros_nuevos.csv', index=False)
 """################################### ACTUALIZAR PRECIOS ##########################################"""
 
 # Crear un dataframe df_actualizar_precio a partir de df_products_shopify
-df_actualizar_precio = df_products_shopify.copy()
+columns_to_keep = [
+    'Handle', 'Title',
+    'Option1 Name', 'Option1 Value',
+    'Option2 Name', 'Option2 Value',
+    'Option3 Name', 'Option3 Value',
+    'ISBN'  # Mantenemos ISBN temporalmente para el cálculo
+]
+
+df_actualizar_precio = df_products_shopify[columns_to_keep].copy()
 
 # Modificar la columna 'Variant Price'
-df_actualizar_precio['Variant Price'] = df_actualizar_precio['ISBN'].apply(lambda x: df.loc[df['ISBN'] == x, 'PVP'].values[0] if x in df['ISBN'].values else 0)
+df_actualizar_precio['Variant Price'] = df_actualizar_precio['ISBN'].apply(
+    lambda x: df.loc[df['ISBN'] == x, 'PVP'].values[0] if x in df['ISBN'].values else 0
+)
 
 # Filtrar los 'Variant Price' mayores a 5000
 df_actualizar_precio = df_actualizar_precio[df_actualizar_precio['Variant Price'] > 5000]
 
-df_actualizar_precio = df_actualizar_precio.assign(Variant_Compare_At_Price='')
+# Eliminar la columna ISBN que ya no necesitamos
+df_actualizar_precio = df_actualizar_precio.drop('ISBN', axis=1)
 
+# Guardar el archivo CSV con las columnas específicas
 df_actualizar_precio.to_csv('df_actualizar_precio.csv', index=False)
 
 """################################ ACTUALIZAR INVENTARIO ########################################"""
